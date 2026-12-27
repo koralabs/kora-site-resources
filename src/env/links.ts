@@ -68,7 +68,7 @@ export function koraFooterLinks(opts: KoraLinkOptions = {}): KoraFooterLink[] {
             label: "How to Integrate",
             href: siteUrl("docs", {
                 ...opts,
-                path: "/docs/Handles/4_Resolution#handle_resolution_overview",
+                path: "/docs/Handles/3_Resolution#handle_resolution_overview",
             }),
             external: true,
         },

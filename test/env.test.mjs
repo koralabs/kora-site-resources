@@ -47,7 +47,12 @@ test("handle-scoped URL builders remain available for the drawer", () => {
 test("koraFooterLinks target handle.me and include the clear action", () => {
     const links = koraFooterLinks({ env: "mainnet" });
     const integrate = links.find((l) => l.label === "How to Integrate");
-    assert.match(integrate.href, /^https:\/\/docs\.handle\.me\/docs\/Handles/);
+    const article = '/docs/Handles/3_Resolution#handle_resolution_overview';
+    assert.equal(integrate.href, `https://docs.handle.me${article}`);
+    for (const env of ['preview', 'preprod']) {
+        const link = koraFooterLinks({ hostname: `${env}.chat.handle.me` }).find((l) => l.label === 'How to Integrate');
+        assert.equal(link.href, `https://${env}.docs.handle.me${article}`);
+    }
     assert.equal(links.find((l) => l.label === "Terms of use").href, "https://handle.me/$/tou");
     assert.equal(links.find((l) => l.label === "Clear site data").href, undefined); // action, not a link
 });
